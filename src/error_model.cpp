@@ -50,7 +50,7 @@ void error_model::set_probabilities(size_t fam_size, std::vector<double> probs_d
 }
 
 std::vector<double> error_model::get_probs(size_t fam_size) const {
-    if (fam_size >= _error_dists.size() && fam_size <= _max_family_size)
+    if (fam_size >= _error_dists.size())
         return _error_dists.back();
 
     return _error_dists[fam_size];
