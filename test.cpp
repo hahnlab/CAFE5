@@ -1480,6 +1480,17 @@ TEST_CASE("Probability: error_model_set_probs")
     CHECK_EQ(0.2, vec[2]);
 }
 
+TEST_CASE("Probability: error_model_get_probs_clamps_sizes_beyond_the_model")
+{
+    error_model model;
+    model.set_max_family_size(1);
+    model.set_probabilities(0, { .0, .7, .3 });
+    model.set_probabilities(1, { .2, .6, .2 });
+
+    CHECK(model.get_probs(2) == vector<double>({ .2, .6, .2 }));
+    CHECK(model.get_probs(100) == vector<double>({ .2, .6, .2 }));
+}
+
 TEST_CASE("Probability: error_model_get_epsilon")
 {
     error_model model;
